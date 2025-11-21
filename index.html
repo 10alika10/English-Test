@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>English Level Test</title>
+<style>
+body { font-family: Arial; max-width: 700px; margin: 30px auto; line-height: 1.6; }
+h1 { text-align: center; }
+.question, .name-box { margin-bottom: 15px; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+button { padding: 10px; cursor: pointer; margin-top: 10px; width: 100%; }
+#result { margin-top: 20px; font-weight: bold; text-align: center; white-space: pre-line; }
+</style>
+</head>
+<body>
+
+<h1>What's Your English Level?</h1>
+
+<form id="testForm">
+
+<div class="name-box">
+<strong>Your Name:</strong>
+
+<input type="text" id="studentName" required
+style="width:100%; padding:8px; margin-top:8px;">
+</div>
+
+<!-- QUESTIONS -->
+
+<!-- A1 -->
+<div class="question">1. I ___ a student.
+
+<input type="radio" name="q1" value="is"> a) is
+
+<input type="radio" name="q1" value="am"> b) am
+
+<input type="radio" name="q1" value="are"> c) are
+</div>
+
+<div class="question">2. What ___ your name?
+
+<input type="radio" name="q2" value="is"> a) is
+
+<input type="radio" name="q2" value="are"> b) are
+
+<input type="radio" name="q2" value="be"> c) be
+</div>
+
+<div class="question">3. I have a dog. ___ name is Max.
+
+<input type="radio" name="q3" value="his"> a) His
+
+<input type="radio" name="q3" value="her"> b) Her
+
+<input type="radio" name="q3" value="its"> c) Its
+</div>
+
+<!-- A2 -->
+<div class="question">4. Choose the correct sentence:
+
+<input type="radio" name="q4" value="She don’t like coffee."> a) She don’t like coffee.
+
+<input type="radio" name="q4" value="She doesn’t like coffee."> b) She doesn’t like coffee.
+
+<input type="radio" name="q4" value="She isn’t likes coffee."> c) She isn’t likes coffee.
+</div>
+
+<div class="question">5. We ___ to the beach every summer.
+
+<input type="radio" name="q5" value="go"> a) go
+
+<input type="radio" name="q5" value="goes"> b) goes
+
+<input type="radio" name="q5" value="are going"> c) are going
+</div>
+
+<div class="question">6. Can you tell me the way ___ the station?
+
+<input type="radio" name="q6" value="at"> a) at
+
+<input type="radio" name="q6" value="to"> b) to
+
+<input type="radio" name="q6" value="for"> c) for
+</div>
+
+<!-- B1 -->
+<div class="question">7. If it ___ tomorrow, we’ll stay at home.
+
+<input type="radio" name="q7" value="will rain"> a) will rain
+
+<input type="radio" name="q7" value="rains"> b) rains
+
+<input type="radio" name="q7" value="rain"> c) rain
+</div>
+
+<div class="question">8. I’ve lived in this city ___ five years.
+
+<input type="radio" name="q8" value="since"> a) since
+
+<input type="radio" name="q8" value="for"> b) for
+
+<input type="radio" name="q8" value="during"> c) during
+</div>
+
+<div class="question">9. The film was ___ interesting that I watched it twice.
+
+<input type="radio" name="q9" value="such"> a) such
+
+<input type="radio" name="q9" value="so"> b) so
+
+<input type="radio" name="q9" value="enough"> c) enough
+</div>
+
+<!-- B2 -->
+<div class="question">10. By the time we arrived, the concert ___.
+
+<input type="radio" name="q10" value="has started"> a) has started
+
+<input type="radio" name="q10" value="had started"> b) had started
+
+<input type="radio" name="q10" value="would start"> c) would start
+</div>
+
+<div class="question">11. This is the most beautiful place I’ve ever ___.
+
+<input type="radio" name="q11" value="saw"> a) saw
+
+<input type="radio" name="q11" value="see"> b) see
+
+<input type="radio" name="q11" value="seen"> c) seen
+</div>
+
+<div class="question">12. ___ of being tired, he continued working.
+
+<input type="radio" name="q12" value="Despite"> a) Despite
+
+<input type="radio" name="q12" value="In spite"> b) In spite
+
+<input type="radio" name="q12" value="Although"> c) Although
+</div>
+
+<!-- C1 -->
+<div class="question">13. The report was poorly written, ___ the main idea was clear.
+
+<input type="radio" name="q13" value="although"> a) although
+
+<input type="radio" name="q13" value="nevertheless"> b) nevertheless
+
+<input type="radio" name="q13" value="despite"> c) despite
+</div>
+
+<div class="question">14. ___ had I entered the room when everyone stood up.
+
+<input type="radio" name="q14" value="Hardly"> a) Hardly
+
+<input type="radio" name="q14" value="Hardly I"> b) Hardly I
+
+<input type="radio" name="q14" value="Hardly had"> c) Hardly had
+</div>
+
+<!-- C2 -->
+<div class="question">15. Her explanation was so ___ that even experts found it impressive.
+
+<input type="radio" name="q15" value="elucidating"> a) elucidating
+
+<input type="radio" name="q15" value="elucidate"> b) elucidate
+
+<input type="radio" name="q15" value="elucidation"> c) elucidation
+</div>
+
+<button type="button" onclick="submitTest()">Submit</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+/* ТВОЙ РАБОЧИЙ GOOGLE SCRIPT URL */
+const scriptURL = "https://script.google.com/macros/s/AKfycbxlxWMBXskyc48Os29B3G6WDJ6iCOSsMtY2VxNFf2H2pqfJ2oN3N8SdVjwhMJgg1wNY/exec";
+
+/* ВЕРНЫЕ ОТВЕТЫ */
+const correct = {
+  q1:"am",
+  q2:"is",
+  q3:"its",
+  q4:"She doesn’t like coffee.",
+  q5:"go",
+  q6:"to",
+  q7:"rains",
+  q8:"for",
+  q9:"so",
+  q10:"had started",
+  q11:"seen",
+  q12:"Despite",
+  q13:"although",
+  q14:"Hardly had",
+  q15:"elucidating"
+};
+
+function submitTest() {
+    const name = document.getElementById("studentName").value.trim();
+    if (!name) { alert("Enter your name!"); return; }
+
+    let score = 0;
+    for (let q in correct) {
+        const answer = document.querySelector(`input[name=${q}]:checked`);
+        if(answer && answer.value === correct[q]) score++;
+    }
+
+    let level = "";
+    if(score <= 3) level = "A1";
+    else if(score <= 6) level = "A2";
+    else if(score <= 9) level = "B1";
+    else if(score <= 12) level = "B2";
+    else if(score <= 14) level = "C1";
+    else level = "C2";
+
+    document.getElementById("result").textContent =
+        `Name: ${name}\nScore: ${score}/15\nLevel: ${level}`;
+
+    fetch(scriptURL, {
+        method: "POST",
+        body: JSON.stringify({
+            name: name,
+            score: score,
+            level: level,
+            time: new Date().toLocaleString()
+        })
+    })
+}
+</script>
+
+</body>
+</html>"
